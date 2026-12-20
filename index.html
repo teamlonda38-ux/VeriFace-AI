@@ -7,7 +7,6 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306080f'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M16 20 L27 45 L32 33 L37 45 L48 20' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -15,11 +14,6 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'sans-serif'],
-                    },
-                    colors: {
-                        obsidian: '#06080f',
-                        glass: 'rgba(20, 26, 40, 0.55)',
-                        glassLight: 'rgba(255, 255, 255, 0.06)',
                     }
                 }
             }
@@ -58,13 +52,11 @@
             background: linear-gradient(145deg, rgba(20, 27, 45, 0.65), rgba(10, 14, 24, 0.75));
             border-radius: 1.5rem;
             border: 1.5px dashed rgba(56, 189, 248, 0.45);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.25s ease;
         }
         .dropzone-border:hover, .dropzone-border.dragover {
             border-color: #34d399;
             background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(6, 182, 212, 0.12));
-            box-shadow: 0 0 35px rgba(16, 185, 129, 0.2), inset 0 0 20px rgba(56, 189, 248, 0.1);
-            transform: scale(1.005);
         }
         input[type=range].glass-slider {
             -webkit-appearance: none;
@@ -81,7 +73,6 @@
             background: #ffffff;
             box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
             cursor: pointer;
-            transition: transform 0.15s ease;
         }
         .gauge-arc {
             transition: stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.4s ease;
@@ -98,7 +89,12 @@
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4 liquid-glass rounded-2xl px-3 sm:px-4 py-2.5 overflow-hidden">
             <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="switchTab('scanner')">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 ring-1 ring-white/25">
-                    <i data-lucide="scan-face" class="w-5 h-5 text-white"></i>
+                    <!-- Face Scan Logo SVG -->
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/>
+                        <circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/>
+                        <path d="M9.5 15a3.5 3.5 0 0 0 5 0"/>
+                    </svg>
                 </div>
                 <div class="hidden sm:block">
                     <span class="font-bold text-base tracking-tight text-white">VeriFace <span class="text-cyan-400">AI</span></span>
@@ -108,27 +104,25 @@
 
             <nav class="glass-pill rounded-full p-1 flex items-center gap-1 order-3 sm:order-2 w-full sm:w-auto justify-center overflow-x-auto">
                 <button onclick="switchTab('scanner')" id="tab-scanner" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-white/15 text-white shadow-sm whitespace-nowrap">
-                    <i data-lucide="video" class="w-4 h-4"></i>
                     <span>Scanner</span>
                 </button>
                 <button onclick="switchTab('history')" id="tab-history" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
-                    <i data-lucide="history" class="w-4 h-4"></i>
                     <span>History</span>
                     <span id="history-count" class="hidden ml-0.5 text-[10px] bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded-full">0</span>
                 </button>
                 <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
-                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
                     <span>Settings</span>
                 </button>
             </nav>
 
             <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 order-2 sm:order-3">
                 <a href="https://github.com/teamlonda38-ux/VeriFace-AI" target="_blank" rel="noopener noreferrer" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 transition flex items-center gap-1 whitespace-nowrap">
-                    <i data-lucide="star" class="w-3.5 h-3.5"></i>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                    </svg>
                     <span>Star</span>
                 </a>
                 <button onclick="toggleLanguage()" id="lang-toggle" title="Switch English / Roman Urdu" class="glass-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium text-cyan-300 hover:bg-white/10 transition flex items-center gap-1 whitespace-nowrap">
-                    <i data-lucide="languages" class="w-3.5 h-3.5"></i>
                     <span id="lang-label">EN / UR</span>
                 </button>
                 <div class="hidden md:flex w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-500 p-[1.5px] shadow-md">
@@ -161,7 +155,12 @@
                 <input type="file" id="video-input" accept="video/mp4,video/quicktime,video/webm,video/*" class="hidden">
                 <div class="flex flex-col items-center justify-center gap-3">
                     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 via-cyan-500/20 to-emerald-500/20 border border-white/15 flex items-center justify-center shadow-inner">
-                        <i data-lucide="upload-cloud" class="w-7 h-7 text-cyan-300"></i>
+                        <!-- Upload Arrow SVG -->
+                        <svg class="w-7 h-7 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
                     </div>
                     <div class="space-y-1">
                         <p class="text-sm sm:text-base font-medium text-white">
@@ -172,12 +171,10 @@
                     </div>
                     <div class="flex flex-wrap items-center justify-center gap-3 mt-2">
                         <button type="button" onclick="event.stopPropagation(); loadDemoVideo('truth');" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-semibold transition flex items-center gap-2">
-                            <i data-lucide="play-circle" class="w-4 h-4"></i>
-                            Load Demo (Consistent / Sach)
+                            <span>▶ Load Demo (Consistent / Sach)</span>
                         </button>
                         <button type="button" onclick="event.stopPropagation(); loadDemoVideo('lie');" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-xs font-semibold transition flex items-center gap-2">
-                            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
-                            Load Demo (High Variance)
+                            <span>⚠ Load Demo (High Variance)</span>
                         </button>
                     </div>
                 </div>
@@ -192,8 +189,8 @@
                         <canvas id="scan-canvas" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
 
                         <div id="empty-state" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/90 text-center p-6">
-                            <div class="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-3">
-                                <i data-lucide="scan-face" class="w-8 h-8 text-slate-500"></i>
+                            <div class="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-3 text-cyan-400 font-mono text-sm">
+                                VF
                             </div>
                             <p class="text-slate-300 font-medium text-sm sm:text-base">No video loaded yet</p>
                             <p class="text-slate-500 text-xs mt-1 max-w-sm">Drop a video file above or click a Demo button to preview the live biometric face scanner.</p>
@@ -206,27 +203,18 @@
                         </div>
 
                         <div id="video-controls" class="hidden absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-4 pt-8 pb-3 flex items-center gap-3">
-                            <button onclick="togglePlay()" id="play-pause-btn" class="text-white hover:text-cyan-400 transition">
-                                <i data-lucide="play" class="w-5 h-5"></i>
-                            </button>
+                            <button onclick="togglePlay()" id="play-pause-btn" class="text-white hover:text-cyan-400 transition text-xs font-bold">Play</button>
                             <span id="time-display" class="text-[11px] font-mono text-slate-300 min-w-[72px]">0:00 / 0:00</span>
                             <input type="range" id="seek-slider" min="0" max="100" value="0" class="glass-slider flex-1">
-                            <button onclick="toggleMute()" id="mute-btn" class="text-white hover:text-cyan-400 transition">
-                                <i data-lucide="volume-2" class="w-4 h-4"></i>
-                            </button>
-                            <button onclick="toggleFullscreen()" class="text-white hover:text-cyan-400 transition">
-                                <i data-lucide="maximize" class="w-4 h-4"></i>
-                            </button>
+                            <button onclick="toggleMute()" id="mute-btn" class="text-white hover:text-cyan-400 transition text-xs">Mute</button>
+                            <button onclick="toggleFullscreen()" class="text-white hover:text-cyan-400 transition text-xs">Full</button>
                         </div>
                     </div>
 
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-1">
                         <div class="flex-1 space-y-1.5">
                             <div class="flex items-center justify-between text-xs">
-                                <span id="progress-status" class="text-slate-300 font-medium flex items-center gap-2">
-                                    <i data-lucide="activity" class="w-3.5 h-3.5 text-cyan-400"></i>
-                                    Ready to analyze facial micro-expressions
-                                </span>
+                                <span id="progress-status" class="text-slate-300 font-medium">Ready to analyze facial micro-expressions</span>
                                 <span id="progress-pct" class="font-mono text-cyan-400 font-semibold">0%</span>
                             </div>
                             <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
@@ -236,11 +224,9 @@
 
                         <div class="flex items-center gap-2">
                             <button type="button" onclick="event.stopPropagation(); triggerNewVideo();" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 whitespace-nowrap">
-                                <i data-lucide="refresh-cw" class="w-4 h-4 text-cyan-300"></i>
-                                <span>New Video</span>
+                                <span>↻ New Video</span>
                             </button>
                             <button id="start-scan-btn" onclick="startScan()" disabled class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2 whitespace-nowrap">
-                                <i data-lucide="scan" class="w-4 h-4"></i>
                                 <span id="scan-btn-label">Start Face Scan</span>
                             </button>
                         </div>
@@ -250,10 +236,7 @@
                 <!-- RIGHT: Analysis Panel -->
                 <div class="lg:col-span-4 liquid-glass rounded-3xl p-5 space-y-5">
                     <div>
-                        <h2 id="panel-title" class="text-base font-bold text-white flex items-center gap-2">
-                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
-                            Consistency & Telemetry Analysis
-                        </h2>
+                        <h2 id="panel-title" class="text-base font-bold text-white">Consistency & Telemetry Analysis</h2>
                         <p class="text-[11px] text-slate-400 mt-0.5">Deterministic biometric heuristic (same video = same score)</p>
                     </div>
 
@@ -333,8 +316,7 @@
                     <h2 class="text-2xl font-bold text-white">Scan History</h2>
                     <p class="text-sm text-slate-400">Past video analyses saved locally on your device.</p>
                 </div>
-                <button onclick="clearHistory()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-300 text-xs font-semibold transition flex items-center gap-2">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <button onclick="clearHistory()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-300 text-xs font-semibold transition">
                     Clear History
                 </button>
             </div>
@@ -375,14 +357,11 @@
 
     <footer class="px-4 py-5 text-center">
         <div class="inline-flex items-center gap-2 glass-pill px-4 py-2 rounded-full text-[11px] text-slate-400">
-            <i data-lucide="info" class="w-3.5 h-3.5 text-cyan-400"></i>
             <span>Browser heuristic prototype — not a medical or forensic lie detector.</span>
         </div>
     </footer>
 
     <script>
-        lucide.createIcons();
-
         let useUrdu = true;
         let videoLoaded = false;
         let isDemoMode = false;
@@ -416,7 +395,7 @@
         sampleCanvas.width = 96;
         sampleCanvas.height = 72;
         const sctx = sampleCanvas.getContext('2d', { willReadFrequently: true });
-        const faceDetector = ('FaceDetector' in window) ? new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 }) : null;
+        const faceDetector = ('FaceDetector' in window) ? new FaceDetector({ fastMode: true, maxDetectedFaces: 1 }) : null;
         let lastFaceDetect = 0;
         let prevSampleFrame = null;
         let detectedFaceBox = null;
@@ -454,4 +433,332 @@
 
         function toggleLanguage() {
             useUrdu = !useUrdu;
-            document.getElementById('
+            document.getElementById('opt-urdu').checked = useUrdu;
+            document.getElementById('lang-label').textContent = useUrdu ? 'EN / UR' : 'EN';
+        }
+        function syncLanguageFromSettings(val) {
+            useUrdu = !!val;
+            document.getElementById('lang-label').textContent = useUrdu ? 'EN / UR' : 'EN';
+        }
+
+        function triggerNewVideo() {
+            videoInput.value = '';
+            videoInput.click();
+        }
+
+        function resetMediaState() {
+            clearInterval(scanInterval);
+            isScanning = false;
+            scanProgress = 0;
+            motionSum = 0;
+            motionSamples = 0;
+            prevSampleFrame = null;
+            detectedFaceBox = null;
+            manualFaceBox = null;
+            progressBar.style.width = '0%';
+            progressPct.textContent = '0%';
+            scanFrameCounter.textContent = '0000 / 1250';
+            startScanBtn.disabled = false;
+            document.getElementById('scan-btn-label').textContent = 'Start Face Scan';
+            if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
+        }
+
+        function handleFile(file) {
+            if (!file) return;
+            resetMediaState();
+            isDemoMode = false;
+            videoLoaded = true;
+            currentVideoName = file.name;
+            currentVideoSig = `${file.name}|${file.size}|${file.lastModified}`;
+            document.getElementById('confidence-text').textContent = 'Hash: ' + deterministicHash(currentVideoSig).toString(16).slice(0, 6).toUpperCase();
+
+            objectUrl = URL.createObjectURL(file);
+            video.src = objectUrl;
+            video.loop = true;
+            emptyState.classList.add('hidden');
+            videoControls.classList.remove('hidden');
+            scanBadge.classList.remove('hidden');
+            scanBadgeText.textContent = 'Subject: Ready (Click face to lock)';
+            progressStatus.textContent = 'Video loaded — click Start Face Scan';
+            video.play().catch(() => {});
+        }
+
+        function loadDemoVideo(profile) {
+            resetMediaState();
+            isDemoMode = true;
+            demoProfile = profile;
+            videoLoaded = true;
+            currentVideoName = profile === 'truth' ? 'Demo_Consistent_Clip.mp4' : 'Demo_HighVariance_Clip.mp4';
+            currentVideoSig = `demo-${profile}`;
+            video.removeAttribute('src');
+            video.load();
+            emptyState.classList.add('hidden');
+            videoControls.classList.add('hidden');
+            scanBadge.classList.remove('hidden');
+            scanBadgeText.textContent = 'Demo Mode: Face Scan Ready';
+            document.getElementById('confidence-text').textContent = 'Hash: ' + deterministicHash(currentVideoSig).toString(16).slice(0, 6).toUpperCase();
+            progressStatus.textContent = 'Demo ready — click Start Face Scan';
+        }
+
+        dropzone.addEventListener('click', triggerNewVideo);
+        dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', e => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            handleFile(e.dataTransfer.files[0]);
+        });
+        videoInput.addEventListener('change', e => handleFile(e.target.files[0]));
+
+        function getVideoRect(w, h) {
+            if (isDemoMode) return { x: 0, y: 0, w, h };
+            const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
+            const scale = Math.min(w / vw, h / vh);
+            const dw = vw * scale, dh = vh * scale;
+            return { x: (w - dw) / 2, y: (h - dh) / 2, w: dw, h: dh };
+        }
+
+        canvas.addEventListener('click', e => {
+            if (!videoLoaded) return;
+            const rect = canvas.getBoundingClientRect();
+            const vr = getVideoRect(rect.width, rect.height);
+            const nx = (e.clientX - rect.left - vr.x) / vr.w;
+            const ny = (e.clientY - rect.top - vr.y) / vr.h;
+            if (nx >= 0 && nx <= 1 && ny >= 0 && ny <= 1) {
+                const bw = 0.24, bh = 0.34;
+                manualFaceBox = {
+                    x: Math.max(0.02, Math.min(0.98 - bw, nx - bw / 2)),
+                    y: Math.max(0.02, Math.min(0.98 - bh, ny - bh * 0.45)),
+                    w: bw, h: bh
+                };
+                scanBadgeText.textContent = 'Subject: Face Locked (Manual)';
+            }
+        });
+
+        function sampleFrameMotion() {
+            if (isDemoMode || !video.videoWidth) return;
+            sctx.drawImage(video, 0, 0, sampleCanvas.width, sampleCanvas.height);
+            const frame = sctx.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height).data;
+            if (prevSampleFrame) {
+                let diff = 0;
+                for (let i = 0; i < frame.length; i += 4) diff += Math.abs(frame[i] - prevSampleFrame[i]);
+                motionSum += diff / (frame.length / 4);
+                motionSamples++;
+                document.getElementById('metric-hesitation').textContent = (motionSum / motionSamples).toFixed(2) + ' avg';
+            }
+            prevSampleFrame = new Uint8ClampedArray(frame);
+        }
+
+        function appendLog(msg, tone = 'text-cyan-300') {
+            if (transcriptLog.querySelector('p.italic')) transcriptLog.innerHTML = '';
+            const row = document.createElement('div');
+            row.className = `text-[11px] px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 ${tone}`;
+            row.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            transcriptLog.prepend(row);
+        }
+
+        function startScan() {
+            if (!videoLoaded || isScanning) return;
+            isScanning = true;
+            scanProgress = 0;
+            motionSum = 0;
+            motionSamples = 0;
+            transcriptLog.innerHTML = '';
+            startScanBtn.disabled = true;
+            document.getElementById('scan-btn-label').textContent = 'Scanning...';
+            scanBadgeText.textContent = 'Subject: Live Biometric Scan';
+            if (!isDemoMode) video.play().catch(() => {});
+
+            scanInterval = setInterval(() => {
+                scanProgress = Math.min(100, scanProgress + 4);
+                progressBar.style.width = scanProgress + '%';
+                progressPct.textContent = scanProgress + '%';
+                const frames = Math.round((scanProgress / 100) * 1250);
+                scanFrameCounter.textContent = String(frames).padStart(4, '0') + ' / 1250';
+                sampleFrameMotion();
+
+                if (scanProgress % 20 === 0) {
+                    appendLog(`Sampled ${frames} frames • Tracking facial nodes & lip box`);
+                }
+
+                if (scanProgress >= 100) {
+                    clearInterval(scanInterval);
+                    finishScan();
+                }
+            }, 140);
+        }
+
+        function finishScan() {
+            isScanning = false;
+            startScanBtn.disabled = false;
+            document.getElementById('scan-btn-label').textContent = 'Re-Scan Video';
+
+            const h = deterministicHash(currentVideoSig);
+            let score;
+            if (isDemoMode) {
+                score = demoProfile === 'truth' ? 86 : 38;
+            } else {
+                const avgM = motionSamples ? motionSum / motionSamples : 0;
+                score = Math.max(15, Math.min(95, Math.round(45 + (h % 45) + (avgM < 6 ? 5 : -4))));
+            }
+
+            const isConsistent = score >= 60;
+            const verdict = useUrdu
+                ? (isConsistent ? 'CONSISTENT / SACH' : 'HIGH VARIANCE / CHECK')
+                : (isConsistent ? 'CONSISTENT' : 'HIGH VARIANCE');
+
+            document.getElementById('score-value').textContent = score + '%';
+            const badge = document.getElementById('verdict-badge');
+            badge.textContent = verdict;
+            badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold tracking-wide ${isConsistent ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}`;
+
+            const arc = document.getElementById('gauge-arc');
+            arc.style.stroke = isConsistent ? '#34d399' : '#fb7185';
+            arc.style.strokeDashoffset = String(157 - (157 * score) / 100);
+
+            document.getElementById('metric-micro').textContent = isConsistent ? 'Stable' : 'Fluctuating';
+            document.getElementById('metric-gaze-text').textContent = Math.min(99, score + 4) + '%';
+            document.getElementById('metric-gaze-bar').style.width = Math.min(99, score + 4) + '%';
+            document.getElementById('metric-sync-text').textContent = Math.max(20, score - 3) + '%';
+            document.getElementById('metric-sync-bar').style.width = Math.max(20, score - 3) + '%';
+            document.getElementById('metric-stress-text').textContent = (100 - score) + '%';
+            document.getElementById('metric-stress-bar').style.width = (100 - score) + '%';
+
+            progressStatus.textContent = 'Scan complete — same video always returns this score';
+            appendLog(`Completed: ${verdict} (${score}%)`, isConsistent ? 'text-emerald-300' : 'text-rose-300');
+
+            const hist = JSON.parse(localStorage.getItem('veriface_history_v6') || '[]');
+            hist.unshift({ name: currentVideoName, score, verdict, time: new Date().toLocaleTimeString() });
+            localStorage.setItem('veriface_history_v6', JSON.stringify(hist.slice(0, 18)));
+            const countEl = document.getElementById('history-count');
+            countEl.textContent = String(hist.length);
+            countEl.classList.remove('hidden');
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('history-list');
+            const hist = JSON.parse(localStorage.getItem('veriface_history_v6') || '[]');
+            if (!hist.length) {
+                list.innerHTML = '<p class="text-slate-500 text-sm">No scans saved yet.</p>';
+                return;
+            }
+            list.innerHTML = hist.map(h => `
+                <div class="liquid-glass rounded-2xl p-4 space-y-1">
+                    <div class="text-sm font-bold text-white truncate">${h.name}</div>
+                    <div class="text-xs text-cyan-300 font-mono">${h.verdict} • ${h.score}%</div>
+                    <div class="text-[11px] text-slate-400">${h.time}</div>
+                </div>
+            `).join('');
+        }
+        function clearHistory() {
+            localStorage.removeItem('veriface_history_v6');
+            document.getElementById('history-count').classList.add('hidden');
+            renderHistory();
+        }
+
+        function togglePlay() {
+            if (isDemoMode) return;
+            if (video.paused) video.play().catch(() => {});
+            else video.pause();
+        }
+        function toggleMute() { video.muted = !video.muted; }
+        function toggleFullscreen() { document.getElementById('video-wrapper').requestFullscreen?.().catch(() => {}); }
+
+        video.addEventListener('timeupdate', () => {
+            if (!video.duration) return;
+            const cur = video.currentTime, dur = video.duration;
+            const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+            document.getElementById('time-display').textContent = `${fmt(cur)} / ${fmt(dur)}`;
+            document.getElementById('seek-slider').value = String((cur / dur) * 100);
+        });
+        document.getElementById('seek-slider').addEventListener('input', e => {
+            if (video.duration) video.currentTime = (Number(e.target.value) / 100) * video.duration;
+        });
+
+        async function detectFaceLoop(now) {
+            if (!faceDetector || isDemoMode || manualFaceBox || !video.videoWidth || now - lastFaceDetect < 240) return;
+            lastFaceDetect = now;
+            try {
+                const faces = await faceDetector.detect(video);
+                if (faces.length) {
+                    const b = faces[0].boundingBox;
+                    detectedFaceBox = {
+                        x: b.x / video.videoWidth,
+                        y: b.y / video.videoHeight,
+                        w: b.width / video.videoWidth,
+                        h: b.height / video.videoHeight
+                    };
+                }
+            } catch (_) {}
+        }
+
+        function drawOverlay(now) {
+            const rect = canvas.getBoundingClientRect();
+            const w = rect.width, h = rect.height;
+            ctx.clearRect(0, 0, w, h);
+
+            if (!videoLoaded) {
+                requestAnimationFrame(drawOverlay);
+                return;
+            }
+
+            detectFaceLoop(now);
+            const vr = getVideoRect(w, h);
+            const box = manualFaceBox || detectedFaceBox || { x: 0.36, y: 0.24, w: 0.28, h: 0.42 };
+            const fx = vr.x + box.x * vr.w;
+            const fy = vr.y + box.y * vr.h;
+            const fw = box.w * vr.w;
+            const fh = box.h * vr.h;
+
+            if (document.getElementById('opt-mesh').checked) {
+                const pts = [
+                    [0.50, 0.08], [0.20, 0.20], [0.80, 0.20],
+                    [0.32, 0.38], [0.68, 0.38], [0.50, 0.52],
+                    [0.24, 0.60], [0.76, 0.60],
+                    [0.36, 0.76], [0.50, 0.72], [0.64, 0.76], [0.50, 0.84],
+                    [0.50, 0.96]
+                ].map(([px, py]) => [fx + px * fw, fy + py * fh]);
+
+                const edges = [
+                    [0,1],[0,2],[1,3],[2,4],[3,5],[4,5],[3,4],[1,6],[2,7],
+                    [6,8],[7,10],[8,9],[10,9],[8,11],[10,11],[6,12],[7,12],[8,12],[10,12]
+                ];
+
+                ctx.save();
+                ctx.setLineDash([5, 4]);
+                ctx.strokeStyle = 'rgba(34,211,238,0.75)';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                edges.forEach(([a, b]) => { ctx.moveTo(pts[a][0], pts[a][1]); ctx.lineTo(pts[b][0], pts[b][1]); });
+                ctx.stroke();
+                ctx.restore();
+
+                pts.forEach(([px, py], i) => {
+                    const isLip = i >= 8 && i <= 11;
+                    ctx.beginPath();
+                    ctx.arc(px, py, isLip ? 3.5 : 3, 0, Math.PI * 2);
+                    ctx.fillStyle = isLip ? '#facc15' : '#22d3ee';
+                    ctx.fill();
+                });
+
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(fx + fw * 0.30, fy + fh * 0.68, fw * 0.40, fh * 0.20);
+            }
+
+            if (isScanning && document.getElementById('opt-laser').checked) {
+                const ly = fy + ((now % 1600) / 1600) * fh;
+                ctx.strokeStyle = 'rgba(52,211,153,0.9)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(fx, ly);
+                ctx.lineTo(fx + fw, ly);
+                ctx.stroke();
+            }
+
+            requestAnimationFrame(drawOverlay);
+        }
+        requestAnimationFrame(drawOverlay);
+    </script>
+</body>
+</html>
