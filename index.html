@@ -6,7 +6,6 @@
   <title>VeriFace AI Pro • Biometric Micro-Expression Analyzer</title>
   <meta name="theme-color" content="#050811" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050811'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M16 20 L27 45 L32 33 L37 45 L48 20' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050811'/%3E%3Cpath d='M16 20 L27 45 L32 33 L37 45 L48 20' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root { color-scheme: dark; }
@@ -15,31 +14,26 @@
       margin: 0; padding: 0; width: 100%; overflow-x: hidden;
       background: radial-gradient(circle at top, #0b1630 0%, #050811 55%, #02040a 100%);
       color: #e6f1ff;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
     }
     .glass {
-      background: rgba(12, 20, 38, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      background: rgba(12, 20, 38, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
     .video-stage {
       position: relative; width: 100%; aspect-ratio: 16/9;
-      background: #000; border-radius: 18px; overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: #000; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(34, 211, 238, 0.35);
     }
-    @media (max-width: 640px) {
-      .video-stage { aspect-ratio: 4/3; }
-    }
-    video, canvas {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-    }
+    @media (max-width: 640px) { .video-stage { aspect-ratio: 4/3; } }
+    video, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     video { object-fit: contain; }
     canvas { pointer-events: auto; cursor: crosshair; }
     .tab-btn.active {
-      background: rgba(34, 211, 238, 0.18);
-      border-color: rgba(34, 211, 238, 0.55);
+      background: rgba(34, 211, 238, 0.2);
+      border-color: rgba(34, 211, 238, 0.6);
       color: #67e8f9;
     }
   </style>
@@ -47,47 +41,38 @@
 <body class="min-h-screen p-3 sm:p-5">
   <div class="max-w-5xl mx-auto space-y-4">
 
-    <!-- Mobile-Safe Header -->
-    <header class="glass rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 overflow-hidden">
+    <!-- Header -->
+    <header class="glass rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400/25 to-emerald-400/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300 font-black text-sm shrink-0">
-          VF
-        </div>
+        <div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300 font-black text-sm shrink-0">VF</div>
         <div class="min-w-0">
           <div class="font-bold text-sm sm:text-base tracking-wide truncate">VeriFace AI Pro</div>
-          <div class="text-[10px] sm:text-xs text-cyan-300/80 truncate">Biometric Micro-Expression Analyzer</div>
+          <div class="text-[10px] sm:text-xs text-cyan-300/80">Biometric Face & Lip Scanner</div>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <span id="frameBadge" class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-black/60 border border-cyan-400/40 text-cyan-300 whitespace-nowrap">
+        <span id="frameBadge" class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-black/60 border border-cyan-400/40 text-cyan-300">
           0000 / 1250
         </span>
         <a href="https://github.com/teamlonda38-ux/VeriFace-AI" target="_blank" rel="noopener noreferrer"
-           class="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400/15 border border-amber-400/50 text-amber-300 hover:bg-amber-400/25 transition whitespace-nowrap shrink-0">
+           class="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400/15 border border-amber-400/50 text-amber-300 hover:bg-amber-400/25 transition shrink-0">
           ★ Star on GitHub
         </a>
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
+    <!-- Tabs -->
     <nav class="glass rounded-2xl p-1.5 flex items-center gap-1.5">
-      <button data-tab="scanner" class="tab-btn active flex-1 py-2 px-3 rounded-xl border border-transparent text-xs sm:text-sm font-semibold transition">
-        Scanner
-      </button>
-      <button data-tab="history" class="tab-btn flex-1 py-2 px-3 rounded-xl border border-transparent text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
-        History
-      </button>
-      <button data-tab="settings" class="tab-btn flex-1 py-2 px-3 rounded-xl border border-transparent text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
-        Settings
-      </button>
+      <button type="button" data-tab="scanner" class="tab-btn active flex-1 py-2 px-3 rounded-xl border border-transparent text-xs sm:text-sm font-semibold">Scanner</button>
+      <button type="button" data-tab="history" class="tab-btn flex-1 py-2 px-3 rounded-xl border border-transparent text-xs sm:text-sm font-semibold text-slate-300">History</button>
+      <button type="button" data-tab="settings" class="tab-btn flex-1 py-2 px-3 rounded-xl border border-transparent text-xs sm:text-sm font-semibold text-slate-300">Settings</button>
     </nav>
 
     <!-- TAB 1: SCANNER -->
     <main id="tab-scanner" class="space-y-4">
-      <!-- Controls -->
       <section class="glass rounded-2xl p-3 flex flex-wrap items-center gap-2">
-        <input id="fileInput" type="file" accept="video/*" class="hidden" />
+        <input id="fileInput" type="file" accept="video/*" style="display:none" />
         <button id="uploadBtn" type="button" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 font-semibold text-xs sm:text-sm hover:bg-cyan-400 transition">
           Upload / New Video
         </button>
@@ -101,20 +86,18 @@
           Auto Face
         </button>
         <span id="statusText" class="text-[11px] sm:text-xs text-slate-300 w-full sm:w-auto sm:ml-auto">
-          Video upload karein ya webcam on karein. (Face par click kar ke lock bhi kar sakte hain)
+          Video upload karein ya webcam on karein.
         </span>
       </section>
 
-      <!-- Video Stage -->
       <section class="video-stage">
         <video id="video" playsinline muted></video>
         <canvas id="overlay"></canvas>
       </section>
 
-      <!-- Results Grid -->
       <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="glass rounded-2xl p-4">
-          <div class="text-xs text-slate-400">Verdict (Consistent Heuristic)</div>
+          <div class="text-xs text-slate-400">Verdict</div>
           <div id="verdictText" class="text-xl font-bold mt-1 text-slate-200">—</div>
           <div class="text-[11px] text-slate-400 mt-1">Same video = hamesha same result</div>
         </div>
@@ -137,9 +120,7 @@
     <section id="tab-history" class="hidden glass rounded-2xl p-4 space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-sm sm:text-base font-bold text-cyan-300">Scan History</h2>
-        <button id="clearHistoryBtn" type="button" class="px-3 py-1 rounded-lg text-xs bg-rose-500/20 border border-rose-400/40 text-rose-300 hover:bg-rose-500/30 transition">
-          Clear
-        </button>
+        <button id="clearHistoryBtn" type="button" class="px-3 py-1 rounded-lg text-xs bg-rose-500/20 border border-rose-400/40 text-rose-300">Clear</button>
       </div>
       <div id="historyList" class="space-y-2 text-xs text-slate-300">
         <p class="text-slate-400">Abhi koi scan save nahi hai.</p>
@@ -150,307 +131,238 @@
     <section id="tab-settings" class="hidden glass rounded-2xl p-4 space-y-4">
       <h2 class="text-sm sm:text-base font-bold text-cyan-300">Scanner Settings</h2>
       <label class="flex items-center justify-between gap-3 text-sm">
-        <span>Show Hacker Mesh (Dots & Lines)</span>
+        <span>Show Hacker Mesh (Dots & Dashed Lines)</span>
         <input id="optMesh" type="checkbox" checked class="w-4 h-4 accent-cyan-400" />
       </label>
       <label class="flex items-center justify-between gap-3 text-sm">
-        <span>Show Landmark Numbers (01–13)</span>
-        <input id="optNumbers" type="checkbox" checked class="w-4 h-4 accent-cyan-400" />
+        <span>Show Yellow Lip Box</span>
+        <input id="optLipBox" type="checkbox" checked class="w-4 h-4 accent-cyan-400" />
       </label>
       <label class="flex items-center justify-between gap-3 text-sm">
-        <span>Show Lip Activity Box</span>
-        <input id="optLipBox" type="checkbox" checked class="w-4 h-4 accent-cyan-400" />
+        <span>Show Corner Brackets</span>
+        <input id="optBrackets" type="checkbox" checked class="w-4 h-4 accent-cyan-400" />
       </label>
     </section>
 
-    <p class="text-[11px] text-slate-500 text-center pb-2">
-      Note: Yeh browser-based motion/micro-expression demo hai — real forensic lie detection nahi.
-    </p>
   </div>
 
   <script>
-    const video = document.getElementById('video');
-    const canvas = document.getElementById('overlay');
-    const ctx = canvas.getContext('2d');
-    const sampleCanvas = document.createElement('canvas');
-    const sCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+    (function () {
+      const video = document.getElementById('video');
+      const canvas = document.getElementById('overlay');
+      const ctx = canvas.getContext('2d');
+      const sampleCanvas = document.createElement('canvas');
+      const sCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
 
-    const fileInput = document.getElementById('fileInput');
-    const uploadBtn = document.getElementById('uploadBtn');
-    const webcamBtn = document.getElementById('webcamBtn');
-    const scanBtn = document.getElementById('scanBtn');
-    const resetLockBtn = document.getElementById('resetLockBtn');
-    const frameBadge = document.getElementById('frameBadge');
-    const statusText = document.getElementById('statusText');
-    const verdictText = document.getElementById('verdictText');
-    const scoreText = document.getElementById('scoreText');
-    const scoreBar = document.getElementById('scoreBar');
-    const motionText = document.getElementById('motionText');
-    const fileHashText = document.getElementById('fileHashText');
-    const historyList = document.getElementById('historyList');
-    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+      const fileInput = document.getElementById('fileInput');
+      const uploadBtn = document.getElementById('uploadBtn');
+      const webcamBtn = document.getElementById('webcamBtn');
+      const scanBtn = document.getElementById('scanBtn');
+      const resetLockBtn = document.getElementById('resetLockBtn');
+      const frameBadge = document.getElementById('frameBadge');
+      const statusText = document.getElementById('statusText');
+      const verdictText = document.getElementById('verdictText');
+      const scoreText = document.getElementById('scoreText');
+      const scoreBar = document.getElementById('scoreBar');
+      const motionText = document.getElementById('motionText');
+      const fileHashText = document.getElementById('fileHashText');
+      const historyList = document.getElementById('historyList');
+      const clearHistoryBtn = document.getElementById('clearHistoryBtn');
 
-    const optMesh = document.getElementById('optMesh');
-    const optNumbers = document.getElementById('optNumbers');
-    const optLipBox = document.getElementById('optLipBox');
+      const optMesh = document.getElementById('optMesh');
+      const optLipBox = document.getElementById('optLipBox');
+      const optBrackets = document.getElementById('optBrackets');
 
-    // Tabs
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const target = btn.dataset.tab;
-        ['scanner', 'history', 'settings'].forEach(t => {
-          document.getElementById('tab-' + t).classList.toggle('hidden', t !== target);
-        });
-      });
-    });
+      let stream = null;
+      let objectUrl = null;
+      let scanning = false;
+      let frameCount = 0;
+      const MAX_FRAMES = 1250;
+      let prevGray = null;
+      let motionSum = 0;
+      let motionSamples = 0;
+      let currentFileSig = 'webcam';
+      let currentFileName = 'Live Webcam';
+      let manualBox = null;
+      let detectedBox = null;
+      let lastDetectTime = 0;
 
-    let stream = null;
-    let objectUrl = null;
-    let scanning = false;
-    let frameCount = 0;
-    const MAX_FRAMES = 1250;
-    let prevGray = null;
-    let motionSum = 0;
-    let motionSamples = 0;
-    let currentFileSig = 'webcam';
-    let currentFileName = 'Live Webcam';
-    let manualBox = null;
-    let detector = ('FaceDetector' in window) ? new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 }) : null;
-    let detectedBox = null;
-    let lastDetectTime = 0;
-
-    let historyData = JSON.parse(localStorage.getItem('veriface_history') || '[]');
-    function renderHistory() {
-      if (!historyData.length) {
-        historyList.innerHTML = '<p class="text-slate-400">Abhi koi scan save nahi hai.</p>';
-        return;
-      }
-      historyList.innerHTML = historyData.map(item => `
-        <div class="p-3 rounded-xl bg-black/40 border border-slate-700/70 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="font-semibold text-white">${item.name}</div>
-            <div class="text-[10px] font-mono text-slate-400">ID: ${item.id} • ${item.time}</div>
-          </div>
-          <div class="text-right">
-            <div class="font-bold ${item.score >= 60 ? 'text-emerald-400' : 'text-rose-400'}">${item.verdict} (${item.score}%)</div>
-            <div class="text-[10px] text-slate-400">Motion: ${item.motion}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-    renderHistory();
-
-    clearHistoryBtn.addEventListener('click', () => {
-      historyData = [];
-      localStorage.removeItem('veriface_history');
-      renderHistory();
-    });
-
-    function deterministicHash(str) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return Math.abs(h >>> 0);
-    }
-
-    function getVideoRect() {
-      const cw = canvas.width, ch = canvas.height;
-      const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
-      const vr = vw / vh, cr = cw / ch;
-      let rw, rh, rx, ry;
-      if (vr > cr) {
-        rw = cw; rh = cw / vr; rx = 0; ry = (ch - rh) / 2;
-      } else {
-        rh = ch; rw = ch * vr; rx = (cw - rw) / 2; ry = 0;
-      }
-      return { rx, ry, rw, rh };
-    }
-
-    function resize() {
-      const r = canvas.parentElement.getBoundingClientRect();
-      canvas.width = Math.max(300, Math.floor(r.width));
-      canvas.height = Math.max(180, Math.floor(r.height));
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    function stopMedia() {
-      scanning = false;
-      frameCount = 0;
-      prevGray = null;
-      motionSum = 0;
-      motionSamples = 0;
-      frameBadge.textContent = `0000 / ${MAX_FRAMES}`;
-      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-      if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
-      video.srcObject = null;
-      video.removeAttribute('src');
-      video.load();
-    }
-
-    // Reliable button-triggered file picker
-    uploadBtn.addEventListener('click', () => {
-      fileInput.value = '';
-      fileInput.click();
-    });
-
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      stopMedia();
-      manualBox = null;
-      detectedBox = null;
-      objectUrl = URL.createObjectURL(file);
-      currentFileName = file.name;
-      currentFileSig = `${file.name}|${file.size}|${file.lastModified}`;
-      fileHashText.textContent = `ID: ${deterministicHash(currentFileSig).toString(16).toUpperCase()}`;
-      video.src = objectUrl;
-      video.loop = true;
-      video.onloadedmetadata = () => {
-        scanBtn.disabled = false;
-        statusText.textContent = 'Video ready. Start Scan dabayein (ya face par click kar ke lock karein).';
-        video.play().catch(() => {});
-      };
-      e.target.value = '';
-    });
-
-    webcamBtn.addEventListener('click', async () => {
+      let detector = null;
       try {
+        if ('FaceDetector' in window) {
+          detector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 });
+        }
+      } catch (e) { detector = null; }
+
+      // Safe localStorage
+      let historyData = [];
+      try {
+        historyData = JSON.parse(localStorage.getItem('veriface_history') || '[]');
+      } catch (e) { historyData = []; }
+
+      function saveHistory() {
+        try { localStorage.setItem('veriface_history', JSON.stringify(historyData)); } catch (e) {}
+      }
+
+      function renderHistory() {
+        if (!historyData.length) {
+          historyList.innerHTML = '<p class="text-slate-400">Abhi koi scan save nahi hai.</p>';
+          return;
+        }
+        historyList.innerHTML = historyData.map(function (item) {
+          return '<div class="p-3 rounded-xl bg-black/40 border border-slate-700/70 flex flex-wrap items-center justify-between gap-2">' +
+            '<div><div class="font-semibold text-white">' + item.name + '</div>' +
+            '<div class="text-[10px] font-mono text-slate-400">ID: ' + item.id + ' • ' + item.time + '</div></div>' +
+            '<div class="text-right"><div class="font-bold ' + (item.score >= 60 ? 'text-emerald-400' : 'text-rose-400') + '">' +
+            item.verdict + ' (' + item.score + '%)</div><div class="text-[10px] text-slate-400">Motion: ' + item.motion + '</div></div></div>';
+        }).join('');
+      }
+      renderHistory();
+
+      clearHistoryBtn.onclick = function () {
+        historyData = [];
+        saveHistory();
+        renderHistory();
+      };
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.onclick = function () {
+          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var target = btn.getAttribute('data-tab');
+          ['scanner', 'history', 'settings'].forEach(function (t) {
+            document.getElementById('tab-' + t).classList.toggle('hidden', t !== target);
+          });
+        };
+      });
+
+      function deterministicHash(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return Math.abs(h >>> 0);
+      }
+
+      function getVideoRect() {
+        var cw = canvas.width, ch = canvas.height;
+        var vw = video.videoWidth || 16, vh = video.videoHeight || 9;
+        var vr = vw / vh, cr = cw / ch;
+        var rw, rh, rx, ry;
+        if (vr > cr) { rw = cw; rh = cw / vr; rx = 0; ry = (ch - rh) / 2; }
+        else { rh = ch; rw = ch * vr; rx = (cw - rw) / 2; ry = 0; }
+        return { rx: rx, ry: ry, rw: rw, rh: rh };
+      }
+
+      function resize() {
+        var r = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(300, Math.floor(r.width));
+        canvas.height = Math.max(180, Math.floor(r.height));
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function stopMedia() {
+        scanning = false;
+        frameCount = 0;
+        prevGray = null;
+        motionSum = 0;
+        motionSamples = 0;
+        frameBadge.textContent = '0000 / ' + MAX_FRAMES;
+        if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+        if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
+        video.srcObject = null;
+        video.removeAttribute('src');
+        video.load();
+      }
+
+      uploadBtn.onclick = function () {
+        fileInput.value = '';
+        fileInput.click();
+      };
+
+      fileInput.onchange = function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
         stopMedia();
         manualBox = null;
         detectedBox = null;
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
-        currentFileName = 'Live Webcam';
-        currentFileSig = 'webcam-live';
-        fileHashText.textContent = 'ID: LIVE-CAM';
-        video.srcObject = stream;
-        await video.play();
-        scanBtn.disabled = false;
-        statusText.textContent = 'Webcam live. Start Scan dabayein.';
-      } catch (err) {
-        statusText.textContent = 'Camera permission denied.';
-      }
-    });
+        objectUrl = URL.createObjectURL(file);
+        currentFileName = file.name;
+        currentFileSig = file.name + '|' + file.size + '|' + file.lastModified;
+        fileHashText.textContent = 'ID: ' + deterministicHash(currentFileSig).toString(16).toUpperCase();
+        video.src = objectUrl;
+        video.loop = true;
+        video.onloadedmetadata = function () {
+          scanBtn.disabled = false;
+          statusText.textContent = 'Video ready! Start Scan dabayein (ya face par click kar ke lock karein).';
+          video.play().catch(function () {});
+        };
+        fileInput.value = '';
+      };
 
-    resetLockBtn.addEventListener('click', () => {
-      manualBox = null;
-      statusText.textContent = 'Auto face tracking active.';
-    });
+      webcamBtn.onclick = function () {
+        stopMedia();
+        manualBox = null;
+        detectedBox = null;
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false })
+          .then(function (s) {
+            stream = s;
+            currentFileName = 'Live Webcam';
+            currentFileSig = 'webcam-live';
+            fileHashText.textContent = 'ID: LIVE-CAM';
+            video.srcObject = stream;
+            return video.play();
+          })
+          .then(function () {
+            scanBtn.disabled = false;
+            statusText.textContent = 'Webcam live! Start Scan dabayein.';
+          })
+          .catch(function () {
+            statusText.textContent = 'Camera permission denied.';
+          });
+      };
 
-    canvas.addEventListener('click', (e) => {
-      if (!video.videoWidth) return;
-      const rect = canvas.getBoundingClientRect();
-      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
-      const v = getVideoRect();
-      const cx = (x - v.rx) / v.rw;
-      const cy = (y - v.ry) / v.rh;
-      if (cx >= 0 && cx <= 1 && cy >= 0 && cy <= 1) {
-        manualBox = { cx, cy, size: 0.28 };
-        statusText.textContent = 'Face mesh locked! (Reset ke liye Auto Face dabayein)';
-      }
-    });
+      resetLockBtn.onclick = function () {
+        manualBox = null;
+        statusText.textContent = 'Auto face tracking active.';
+      };
 
-    scanBtn.addEventListener('click', () => {
-      if (!video.videoWidth) return;
-      scanning = true;
-      frameCount = 0;
-      prevGray = null;
-      motionSum = 0;
-      motionSamples = 0;
-      verdictText.textContent = 'Scanning...';
-      verdictText.className = 'text-xl font-bold mt-1 text-cyan-300';
-      statusText.textContent = 'Biometric scan chal raha hai...';
-      video.play().catch(() => {});
-    });
-
-    function sampleMotion() {
-      if (!video.videoWidth) return;
-      const w = 64, h = 36;
-      sampleCanvas.width = w; sampleCanvas.height = h;
-      sCtx.drawImage(video, 0, 0, w, h);
-      const data = sCtx.getImageData(0, 0, w, h).data;
-      const gray = new Float32Array(w * h);
-      let diff = 0;
-      for (let i = 0; i < w * h; i++) {
-        gray[i] = data[i * 4] * 0.299 + data[i * 4 + 1] * 0.587 + data[i * 4 + 2] * 0.114;
-        if (prevGray) diff += Math.abs(gray[i] - prevGray[i]);
-      }
-      if (prevGray) {
-        const avgDiff = diff / (w * h);
-        motionSum += avgDiff;
-        motionSamples++;
-        motionText.textContent = (motionSum / motionSamples).toFixed(2);
-      }
-      prevGray = gray;
-    }
-
-    function finalizeResult() {
-      scanning = false;
-      const avgMotion = motionSamples ? motionSum / motionSamples : 0;
-      const h = deterministicHash(currentFileSig);
-      const base = (h % 45) + 45;
-      const score = Math.max(12, Math.min(96, Math.round(base + (avgMotion < 6 ? 6 : -4))));
-      scoreText.textContent = score + '%';
-      scoreBar.style.width = score + '%';
-
-      const verdict = score >= 60 ? 'Consistent / Calm' : 'High Variance';
-      if (score >= 60) {
-        verdictText.textContent = verdict;
-        verdictText.className = 'text-xl font-bold mt-1 text-emerald-400';
-        scoreBar.className = 'h-full bg-emerald-400 transition-all duration-300';
-      } else {
-        verdictText.textContent = verdict;
-        verdictText.className = 'text-xl font-bold mt-1 text-rose-400';
-        scoreBar.className = 'h-full bg-rose-400 transition-all duration-300';
-      }
-
-      historyData.unshift({
-        name: currentFileName,
-        id: h.toString(16).toUpperCase(),
-        score,
-        verdict,
-        motion: avgMotion.toFixed(2),
-        time: new Date().toLocaleTimeString()
-      });
-      historyData = historyData.slice(0, 20);
-      localStorage.setItem('veriface_history', JSON.stringify(historyData));
-      renderHistory();
-
-      statusText.textContent = 'Scan complete. Dobara scan karne par bhi yehi consistent result milega.';
-    }
-
-    async function maybeDetectFace(now) {
-      if (manualBox || !detector || !video.videoWidth || now - lastDetectTime < 220) return;
-      lastDetectTime = now;
-      try {
-        const faces = await detector.detect(video);
-        if (faces && faces.length) {
-          const b = faces[0].boundingBox;
-          const vw = video.videoWidth, vh = video.videoHeight;
-          detectedBox = {
-            cx: (b.x + b.width / 2) / vw,
-            cy: (b.y + b.height / 2) / vh,
-            w: Math.min(0.6, Math.max(0.16, b.width / vw)),
-            h: Math.min(0.7, Math.max(0.2, b.height / vh))
-          };
+      canvas.onclick = function (e) {
+        if (!video.videoWidth) return;
+        var rect = canvas.getBoundingClientRect();
+        var x = (e.clientX - rect.left) * (canvas.width / rect.width);
+        var y = (e.clientY - rect.top) * (canvas.height / rect.height);
+        var v = getVideoRect();
+        var cx = (x - v.rx) / v.rw;
+        var cy = (y - v.ry) / v.rh;
+        if (cx >= 0 && cx <= 1 && cy >= 0 && cy <= 1) {
+          manualBox = { cx: cx, cy: cy, size: 0.28 };
+          statusText.textContent = 'Face mesh locked! (Reset ke liye Auto Face dabayein)';
         }
-      } catch (_) {}
-    }
+      };
 
-    function drawHackerMesh(rect, box) {
-      const cx = rect.rx + box.cx * rect.rw;
-      const cy = rect.ry + box.cy * rect.rh;
-      const bw = box.w * rect.rw;
-      const bh = box.h * rect.rh;
-      const x = cx - bw / 2, y = cy - bh / 2;
+      scanBtn.onclick = function () {
+        if (!video.videoWidth) return;
+        scanning = true;
+        frameCount = 0;
+        prevGray = null;
+        motionSum = 0;
+        motionSamples = 0;
+        verdictText.textContent = 'Scanning...';
+        verdictText.className = 'text-xl font-bold mt-1 text-cyan-300';
+        statusText.textContent = 'Biometric scan chal raha hai...';
+        video.play().catch(function () {});
+      };
 
-      // Corner brackets
-      ctx.strokeStyle = scanning ? '#22d3ee' : 'rgba(56,189,248,0.65)';
-      ctx.lineWidth = 2;
-      const c = Math.min(bw, bh) * 0.2;
-      [[x,y,1,1],[x+bw,y,-1,1],[x,y+bh,1,-1],[x+bw,y+bh,-1,-1]].forEach(([px
+      function sampleMotion() {
+        if (!video.videoWidth) return;
+        var w = 64, h = 36;
+        sampleCanvas.width = w; sampleCanvas.height = h;
+        sCtx.drawImage(video, 0, 0, w, h);
+        var data = sCtx.getImageData(0, 0, w, h).data;
+        var gray = new Float32Array(w * h);
+        var diff = 0;
+        for (var i
