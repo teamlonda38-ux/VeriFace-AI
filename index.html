@@ -130,10 +130,10 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500/30 selection:text-cyan-200">
 
     <!-- Top Navigation Bar (iOS 26 Floating Glass) -->
-    <header class="sticky top-0 z-50 px-4 pt-3 pb-2">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 liquid-glass rounded-2xl px-4 py-2.5">
+    <header class="sticky top-0 z-50 px-2 sm:px-4 pt-2.5 pb-2">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4 liquid-glass rounded-2xl px-3 sm:px-4 py-2.5 overflow-hidden">
             <!-- Brand Logo -->
-            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('scanner')">
+            <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="switchTab('scanner')">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 ring-1 ring-white/25">
                     <i data-lucide="scan-face" class="w-5 h-5 text-white"></i>
                 </div>
@@ -144,33 +144,33 @@
             </div>
 
             <!-- Center Pill Tabs -->
-            <nav class="glass-pill rounded-full p-1 flex items-center gap-1">
-                <button onclick="switchTab('scanner')" id="tab-scanner" class="tab-btn flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-white/15 text-white shadow-sm">
+            <nav class="glass-pill rounded-full p-1 flex items-center gap-1 order-3 sm:order-2 w-full sm:w-auto justify-center overflow-x-auto">
+                <button onclick="switchTab('scanner')" id="tab-scanner" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-white/15 text-white shadow-sm whitespace-nowrap">
                     <i data-lucide="video" class="w-4 h-4"></i>
                     <span>Scanner</span>
                 </button>
-                <button onclick="switchTab('history')" id="tab-history" class="tab-btn flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white">
+                <button onclick="switchTab('history')" id="tab-history" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
                     <i data-lucide="history" class="w-4 h-4"></i>
                     <span>History</span>
                     <span id="history-count" class="hidden ml-0.5 text-[10px] bg-cyan-500/20 text-cyan-300 px-1.5 py-0.2 rounded-full">0</span>
                 </button>
-                <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white">
+                <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white whitespace-nowrap">
                     <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
                     <span>Settings</span>
                 </button>
             </nav>
 
-            <!-- Right Controls: Language Toggle & Profile -->
-            <div class="flex items-center gap-2.5 shrink-0">
-                <a href="https://github.com/teamlonda38-ux/VeriFace-AI" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 transition flex items-center gap-1.5 whitespace-nowrap">
+            <!-- Right Controls: Star, Language Toggle & Profile -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 order-2 sm:order-3">
+                <a href="https://github.com/teamlonda38-ux/VeriFace-AI" target="_blank" rel="noopener noreferrer" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 transition flex items-center gap-1 whitespace-nowrap">
                     <i data-lucide="star" class="w-3.5 h-3.5"></i>
                     <span>Star</span>
                 </a>
-                <button onclick="toggleLanguage()" id="lang-toggle" title="Switch English / Roman Urdu" class="glass-pill px-3 py-1.5 rounded-full text-xs font-medium text-cyan-300 hover:bg-white/10 transition flex items-center gap-1.5 whitespace-nowrap">
+                <button onclick="toggleLanguage()" id="lang-toggle" title="Switch English / Roman Urdu" class="glass-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium text-cyan-300 hover:bg-white/10 transition flex items-center gap-1 whitespace-nowrap">
                     <i data-lucide="languages" class="w-3.5 h-3.5"></i>
                     <span id="lang-label">EN / UR</span>
                 </button>
-                <div class="hidden sm:flex w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-500 p-[1.5px] shadow-md">
+                <div class="hidden md:flex w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-500 p-[1.5px] shadow-md">
                     <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-xs font-bold text-white">
                         AI
                     </div>
@@ -249,9 +249,10 @@
                         </div>
 
                         <!-- Top Floating Glass Status Badge -->
-                        <div id="scan-badge" class="hidden absolute top-3 left-1/2 -translate-x-1/2 glass-pill px-4 py-1.5 rounded-full flex items-center gap-2 border border-white/20 shadow-lg">
+                        <div id="scan-badge" class="hidden absolute top-3 left-1/2 -translate-x-1/2 glass-pill px-3 sm:px-4 py-1.5 rounded-full flex items-center gap-2 border border-white/20 shadow-lg max-w-[92%] whitespace-nowrap">
                             <span id="scan-badge-dot" class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                            <span id="scan-badge-text" class="text-xs font-semibold text-white tracking-wide">Subject: Face Scan Active</span>
+                            <span id="scan-badge-text" class="text-[11px] sm:text-xs font-semibold text-white tracking-wide">Subject: Face Scan Active</span>
+                            <span id="scan-frame-counter" class="text-[10px] sm:text-[11px] font-mono text-cyan-300 border-l border-white/20 pl-2">0000 / 1250</span>
                         </div>
 
                         <!-- Custom Video Controls Bar -->
@@ -286,7 +287,11 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <button id="start-scan-btn" onclick="startScan()" disabled class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2">
+                            <button type="button" onclick="event.stopPropagation(); videoInput.value=''; videoInput.click();" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 whitespace-nowrap">
+                                <i data-lucide="refresh-cw" class="w-4 h-4 text-cyan-300"></i>
+                                <span>New Video</span>
+                            </button>
+                            <button id="start-scan-btn" onclick="startScan()" disabled class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2 whitespace-nowrap">
                                 <i data-lucide="scan" class="w-4 h-4"></i>
                                 <span id="scan-btn-label">Start Face Scan</span>
                             </button>
@@ -634,6 +639,7 @@
         videoInput.addEventListener('change', (e) => {
             if (e.target.files && e.target.files[0]) {
                 handleVideoFile(e.target.files[0]);
+                e.target.value = '';
             }
         });
 
@@ -642,13 +648,20 @@
                 addLogEntry('00:00', 'Invalid file type. Please upload an MP4, MOV, or WebM video.', 'lie');
                 return;
             }
+            clearInterval(scanInterval);
+            if (video.src && video.src.startsWith('blob:')) {
+                URL.revokeObjectURL(video.src);
+            }
             isDemoMode = false;
             manualFaceBox = null;
             smoothFaceBox = null;
+            detectedFaceBox = null;
             prevSampleFrame = null;
             currentVideoName = file.name;
             const url = URL.createObjectURL(file);
+            video.pause();
             video.src = url;
+            video.currentTime = 0;
             video.classList.remove('hidden');
             video.load();
             videoLoaded = true;
@@ -728,6 +741,8 @@
             scanProgress = 0;
             progressBar.style.width = '0%';
             progressPct.textContent = '0%';
+            const frameEl = document.getElementById('scan-frame-counter');
+            if (frameEl) frameEl.textContent = '0000 / 1250';
             document.getElementById('score-value').textContent = '--%';
             document.getElementById('confidence-text').textContent = 'Confidence: --%';
             document.getElementById('gauge-arc').style.strokeDashoffset = '157';
@@ -778,6 +793,8 @@
                 if (scanProgress > 100) scanProgress = 100;
 
                 const frame = Math.floor((scanProgress / 100) * 1250);
+                const frameEl = document.getElementById('scan-frame-counter');
+                if (frameEl) frameEl.textContent = `${String(frame).padStart(4, '0')} / 1250`;
                 progressBar.style.width = `${scanProgress}%`;
                 progressPct.textContent = `${scanProgress}%`;
                 progressStatus.innerHTML = `<i data-lucide="cpu" class="w-3.5 h-3.5 text-cyan-400 animate-spin"></i> Scanning frame ${frame} / 1250 • Micro-expression telemetry locked`;
@@ -1056,11 +1073,16 @@
                     ctx.stroke();
                 });
 
-                pts.forEach(([px, py]) => {
+                pts.forEach(([px, py], idx) => {
                     ctx.fillStyle = isScanning ? '#34d399' : '#38bdf8';
                     ctx.beginPath();
                     ctx.arc(px, py, 3, 0, Math.PI * 2);
                     ctx.fill();
+                    if (isScanning) {
+                        ctx.fillStyle = 'rgba(226, 232, 240, 0.85)';
+                        ctx.font = '9px monospace';
+                        ctx.fillText(String(idx + 1).padStart(2, '0'), px + 4, py - 3);
+                    }
                 });
 
                 // Lip motion box
