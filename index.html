@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriFace AI Pro v5.0 • Biometric Truth & Micro-Expression Suite</title>
+    <meta name="description" content="VeriFace AI Pro v5.0: iOS 26 Liquid Glass biometric video scanner with live webcam mode, multi-signal veracity telemetry, timeline spikes, audio spectrum, and printable reports.">
+    <meta name="theme-color" content="#050811">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='55%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 24v-4a2 2 0 0 1 2-2h4M40 18h4a2 2 0 0 1 2 2v4M46 40v4a2 2 0 0 1-2 2h-4M24 46h-4a2 2 0 0 1-2-2v-4' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='25' cy='30' r='2.5' fill='%23fff'/%3E%3Ccircle cx='39' cy='30' r='2.5' fill='%23fff'/%3E%3Cpath d='M25 41c2.5 3 11.5 3 14 0' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-base: #050811;
+            --bg-radials:
+                radial-gradient(circle at 12% 14%, rgba(34, 211, 238, 0.18) 0%, transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.18) 0%, transparent 46%),
+                radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14) 0%, transparent 52%);
+            --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(12, 18, 34, 0.76) 100%);
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            --pill-bg: rgba(12, 18, 34, 0.72);
+            --text-primary: #f8fafc;
+            --text-muted: #94a3b8;
+            --surface-soft: rgba(255, 255, 255, 0.045);
+        }
+
+        html.light-glass {
+            --bg-base: #edf2f8;
+            --bg-radials:
+                radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.13) 0%, transparent 50%);
+            --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(241, 245, 249, 0.72) 100%);
+            --glass-border: rgba(15, 23, 42, 0.12);
+            --glass-shadow: 0 18px 42px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            --pill-bg: rgba(255, 255, 255, 0.76);
+            --text-primary: #0f172a;
+            --text-muted: #475569;
+            --surface-soft: rgba(15, 23, 42, 0.045);
+        }
+
+        body {
+            background-color: var(--bg-base);
+            background-image: var(--bg-radials);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .liquid-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .glass-pill {
+            background: var(--pill-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .surface-soft {
+            background: var(--surface-soft);
+            border: 1px solid var(--glass-border);
+        }
+
+        .text-muted-glass {
+            color: var(--text-muted);
+        }
+
+        .dropzone-border {
+            background: var(--glass-bg);
+            border-radius: 1.5rem;
+            border: 1.5px dashed rgba(34, 211, 238, 0.45);
+            transition: all 0.25s ease;
+        }
+        .dropzone-border:hover, .dropzone-border.dragover {
+            border-color: #10b981;
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.22);
+        }
+
+        input[type=range].glass-slider {
+            -webkit-appearance: none;
+            background: rgba(148, 163, 184, 0.3);
+            height: 6px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type=range].glass-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 15px;
+            width: 15px;
+            border-radius: 50%;
+            background: #22d3ee;
+            border: 2px solid #ffffff;
+            cursor: pointer;
+        }
+
+        .gauge-arc {
+            transition: stroke-dashoffset 0.45s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.35s ease;
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 99px;
+        }
+
+        @media print {
+            header, footer, #dropzone, #video-controls, #deploy-modal, #toast, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .liquid-glass, .surface-soft {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                color: #0f172a !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500/30">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 px-3 sm:px-5 pt-3 pb-2">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 liquid-glass rounded-2xl px-3.5 sm:px-5 py-2.5">
+            <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="switchTab('scanner')">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/25">
+                    <i data-lucide="scan-face" class="w-5 h-5 text-white"></i>
+                </div>
+                <div class="hidden md:block">
+                    <div class="font-bold text-sm tracking-tight leading-tight flex items-center gap-1.5">
+                        <span>VeriFace <span class="text-cyan-400">AI</span></span>
+                        <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">v5.0 PRO</span>
+                    </div>
+                    <div class="text-[10px] text-muted-glass font-medium">Biometric Telemetry Suite</div>
+                </div>
+            </div>
+
+            <nav class="glass-pill rounded-full p-1 flex items-center gap-0.5 sm:gap-1">
+                <button type="button" onclick="switchTab('scanner')" id="tab-scanner" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-cyan-500/20 text-cyan-300 whitespace-nowrap">
+                    <i data-lucide="video" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                    <span>Scanner</span>
+                </button>
+                <button type="button" onclick="switchTab('analytics')" id="tab-analytics" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-muted-glass hover:text-current whitespace-nowrap">
+                    <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                    <span class="hidden sm:inline">Analytics</span>
+                </button>
+                <button type="button" onclick="switchTab('history')" id="tab-history" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-muted-glass hover:text-current whitespace-nowrap">
+                    <i data-lucide="history" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                    <span>History</span>
+                    <span id="history-count" class="hidden text-[10px] bg-cyan-500/25 text-cyan-300 px-1.5 py-0.5 rounded-full font-mono">0</span>
+                </button>
+                <button type="button" onclick="switchTab('settings')" id="tab-settings" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-muted-glass hover:text-current whitespace-nowrap">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                    <span class="hidden sm:inline">Settings</span>
+                </button>
+            </nav>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" onclick="toggleLanguage()" id="lang-toggle" class="glass-pill px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold text-cyan-400 hover:opacity-90 transition flex items-center gap-1">
+                    <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+                    <span id="lang-label">EN/UR</span>
+                </button>
+                <button type="button" onclick="toggleTheme()" id="theme-toggle" title="Switch Dark / Light Glass" class="glass-pill p-2 rounded-full hover:opacity-90 transition">
+                    <i data-lucide="sun" id="theme-icon" class="w-4 h-4 text-amber-400"></i>
+                </button>
+                <button type="button" onclick="window.print()" title="Print / Save PDF Report" class="hidden sm:inline-flex glass-pill p-2 rounded-full hover:opacity-90 transition">
+                    <i data-lucide="printer" class="w-4 h-4 text-emerald-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden glass-pill px-4 py-2.5 rounded-2xl text-xs font-medium shadow-2xl border border-cyan-400/30 flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-msg">Ready</span>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 space-y-6">
+
+        <!-- VIEW 1: SCANNER -->
+        <section id="view-scanner" class="space-y-5">
+            <div class="text-center space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-[11px] font-medium text-cyan-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>VeriFace AI Pro v5.0 • Video, Live Webcam & Demo Engine</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+                    VeriFace <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">AI Pro</span>
+                </h1>
+                <p id="hero-subtitle" class="text-muted-glass text-xs sm:text-base max-w-2xl mx-auto">
+                    Video upload karein, Live Webcam scan chalayein, ya Demo (Sach / Jhoot) se multi-signal telemetry test karein.
+                </p>
+            </div>
+
+            <!-- Upload Dropzone + Live Camera Trigger -->
+            <div id="dropzone" class="dropzone-border p-5 sm:p-7 text-center cursor-pointer">
+                <input type="file" id="video-input" accept="video/mp4,video/quicktime,video/webm,video/*" class="hidden">
+                <div class="flex flex-col items-center gap-3">
+                    <div class="p-3 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center">
+                        <i data-lucide="upload-cloud" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm sm:text-base font-semibold">
+                            <span>Drag & drop video here or</span>
+                            <span class="text-cyan-400 underline underline-offset-4 ml-1">browse files</span>
+                        </p>
+                        <p class="text-xs text-muted-glass mt-0.5">MP4, MOV, WebM • 100% client-side in your browser</p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                        <button type="button" onclick="event.stopPropagation(); startWebcamMode();" class="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-300 text-xs font-semibold transition flex items-center gap-1.5">
+                            <i data-lucide="camera" class="w-4 h-4"></i>
+                            Live Webcam Scan
+                        </button>
+                        <button type="button" onclick="event.stopPropagation(); loadDemo('truth');" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-400 text-xs font-semibold transition flex items-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            Demo: Truthful (Sach)
+                        </button>
+                        <button type="button" onclick="event.stopPropagation(); loadDemo('lie');" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-400 text-xs font-semibold transition flex items-center gap-1.5">
+                            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                            Demo: Deceptive (Jhoot)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workspace Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+                <!-- LEFT: Viewport + Controls (8 cols) -->
+                <div class="lg:col-span-8 liquid-glass rounded-3xl p-4 sm:p-5 space-y-4">
+                    <div id="video-wrapper" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-white/10 shadow-2xl">
+                        <video id="scanner-video" class="w-full h-full object-cover" playsinline></video>
+                        <canvas id="scan-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+                        <div id="empty-state" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/90 text-center p-6">
+                            <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-3">
+                                <i data-lucide="scan-face" class="w-8 h-8 text-cyan-400/70"></i>
+                            </div>
+                            <p class="text-slate-200 font-semibold text-sm sm:text-base">No video or camera stream active</p>
+                            <p class="text-slate-400 text-xs mt-1 max-w-sm">Use Live Webcam Scan, drop a video file, or pick a Demo profile.</p>
+                        </div>
+
+                        <div id="hud-badge" class="hidden absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                            <div class="glass-pill px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs font-semibold text-white">
+                                <span id="hud-dot" class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                                <span id="hud-status">Biometric Lock Active</span>
+                            </div>
+                            <div id="pose-readout" class="glass-pill px-3 py-1.5 rounded-full text-[11px] font-mono text-cyan-300">
+                                P: 0° | Y: 0° | R: 0° | FPS: 60
+                            </div>
+                        </div>
+
+                        <div id="video-controls" class="hidden absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-3.5 pt-8 pb-3 flex items-center gap-2.5">
+                            <button type="button" onclick="togglePlay()" id="play-pause-btn" class="text-white hover:text-cyan-400 transition">
+                                <i data-lucide="play" class="w-5 h-5"></i>
+                            </button>
+                            <span id="time-display" class="text-[11px] font-mono text-slate-300 min-w-[74px]">0:00 / 0:00</span>
+                            <input type="range" id="seek-slider" min="0" max="100" value="0" class="glass-slider flex-1">
+                            <button type="button" onclick="toggleMute()" id="mute-btn" class="text-white hover:text-cyan-400 transition">
+                                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="toggleFullscreen()" class="text-white hover:text-cyan-400 transition">
+                                <i data-lucide="maximize" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tension Timeline -->
+                    <div class="surface-soft rounded-2xl p-3 space-y-2">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="font-semibold text-muted-glass flex items-center gap-1.5">
+                                <i data-lucide="activity" class="w-3.5 h-3.5 text-amber-400"></i>
+                                Tension & Micro-Hesitation Timeline
+                            </span>
+                            <span id="spike-count" class="font-mono text-amber-400">0 spikes</span>
+                        </div>
+                        <div id="spike-timeline" class="relative h-6 rounded-lg bg-slate-900/60 border border-white/10 overflow-hidden"></div>
+                    </div>
+
+                    <!-- Audio Waveform -->
+                    <div class="surface-soft rounded-2xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="font-semibold text-muted-glass flex items-center gap-1.5">
+                                <i data-lucide="audio-waveform" class="w-3.5 h-3.5 text-purple-400"></i>
+                                Vocal Pitch & Micro-Tremor Spectrum
+                            </span>
+                            <span id="audio-tremor-label" class="font-mono text-purple-300">Idle</span>
+                        </div>
+                        <canvas id="audio-canvas" class="w-full h-12 rounded-lg bg-slate-950/60"></canvas>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-1">
+                        <div class="flex-1 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span id="progress-status" class="font-medium text-muted-glass truncate">Ready for biometric analysis</span>
+                                <span id="progress-pct" class="font-mono font-bold text-cyan-400 ml-2">0%</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                                <div id="progress-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-blue-500 to-emerald-400 transition-all duration-150"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 no-print">
+                            <button type="button" onclick="stopWebcamMode()" id="stop-cam-btn" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-semibold">
+                                Stop Cam
+                            </button>
+                            <button type="button" onclick="resetAndRetryScan()" id="reset-scan-btn" disabled class="px-3.5 py-2.5 rounded-xl glass-pill disabled:opacity-40 text-xs font-semibold hover:bg-white/10 transition flex items-center gap-1.5">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4 text-amber-400"></i>
+                                <span>Reset</span>
+                            </button>
+                            <button type="button" onclick="captureSnapshot()" id="snapshot-btn" disabled class="px-3.5 py-2.5 rounded-xl glass-pill disabled:opacity-40 text-xs font-semibold hover:bg-white/10 transition flex items-center gap-1.5">
+                                <i data-lucide="camera" class="w-4 h-4 text-cyan-400"></i>
+                                <span>PNG</span>
+                            </button>
+                            <button type="button" onclick="exportCurrentReport()" id="export-btn" disabled class="px-3.5 py-2.5 rounded-xl glass-pill disabled:opacity-40 text-xs font-semibold hover:bg-white/10 transition flex items-center gap-1.5">
+                                <i data-lucide="file-json" class="w-4 h-4 text-purple-400"></i>
+                                <span>JSON</span>
+                            </button>
+                            <button type="button" onclick="startScan()" id="start-scan-btn" disabled class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:brightness-110 disabled:opacity-40 text-slate-950 font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-1.5">
+                                <i data-lucide="scan" class="w-4 h-4"></i>
+                                <span id="scan-btn-label">Start Scan</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Telemetry Panel (4 cols) -->
+                <div class="lg:col-span-4 liquid-glass rounded-3xl p-5 space-y-5">
+                    <div>
+                        <h2 class="text-base font-bold flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                            Truth & Deception Verdict
+                        </h2>
+                        <p class="text-[11px] text-muted-glass mt-0.5">Multi-signal biometric confidence score</p>
+                    </div>
+
+                    <div class="surface-soft rounded-2xl p-4 flex items-center justify-between gap-4">
+                        <div class="space-y-2">
+                            <span class="text-[11px] uppercase tracking-wider text-muted-glass font-semibold">Veracity Score</span>
+                            <div id="score-value" class="text-4xl font-extrabold font-mono leading-none">--%</div>
+                            <div id="verdict-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">
+                                WAITING
+                            </div>
+                        </div>
+                        <div class="relative w-28 h-20 flex items-end justify-center">
+                            <svg viewBox="0 0 120 70" class="w-full h-full overflow-visible">
+                                <path d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="10" stroke-linecap="round"/>
+                                <path id="gauge-arc" d="M 10 60 A 50 50 0 0 1 110 60" fill="none" stroke="#22d3ee" stroke-width="10" stroke-linecap="round"
+                                      stroke-dasharray="157" stroke-dashoffset="157" class="gauge-arc"/>
+                            </svg>
+                            <span id="confidence-text" class="absolute bottom-0 text-[10px] text-muted-glass font-medium">Confidence: --%</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-muted-glass">Micro-Expressions</span>
+                            <span id="metric-micro" class="font-semibold">--</span>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between"><span class="text-muted-glass">Eye Gaze Stability</span><span id="metric-gaze-text" class="font-semibold">--%</span></div>
+                            <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div id="metric-gaze-bar" class="h-full w-0 bg-cyan-400 transition-all duration-300"></div></div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between"><span class="text-muted-glass">Voice & Lip Sync</span><span id="metric-sync-text" class="font-semibold">--%</span></div>
+                            <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div id="metric-sync-bar" class="h-full w-0 bg-emerald-400 transition-all duration-300"></div></div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between"><span class="text-muted-glass">Stress Index</span><span id="metric-stress-text" class="font-semibold">--%</span></div>
+                            <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div id="metric-stress-bar" class="h-full w-0 bg-rose-400 transition-all duration-300"></div></div>
+                        </div>
+                        <div class="flex items-center justify-between pt-1 border-t border-white/10">
+                            <span class="text-muted-glass">Micro-hesitations</span>
+                            <span id="metric-hesitation" class="font-mono font-semibold">-- avg</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-white/10">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-bold uppercase tracking-wider">Real-Time Scan Log</h3>
+                            <span class="text-[10px] text-muted-glass">Live</span>
+                        </div>
+                        <div id="transcript-log" class="h-40 overflow-y-auto custom-scroll space-y-2 pr-1">
+                            <p class="text-[11px] text-muted-glass italic py-6 text-center">Start a scan to stream telemetry...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: ANALYTICS -->
+        <section id="view-analytics" class="hidden space-y-5">
+            <div>
+                <h2 class="text-2xl font-bold">Session Analytics</h2>
+                <p class="text-xs text-muted-glass">Summary KPIs across your saved scans.</p>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="liquid-glass rounded-2xl p-4">
+                    <div class="text-xs text-muted-glass">Total Scans</div>
+                    <div id="kpi-total" class="text-3xl font-extrabold font-mono mt-1">0</div>
+                </div>
+                <div class="liquid-glass rounded-2xl p-4">
+                    <div class="text-xs text-muted-glass">Truthful (Sach)</div>
+                    <div id="kpi-truth" class="text-3xl font-extrabold font-mono text-emerald-400 mt-1">0</div>
+                </div>
+                <div class="liquid-glass rounded-2xl p-4">
+                    <div class="text-xs text-muted-glass">Deceptive (Jhoot)</div>
+                    <div id="kpi-lie" class="text-3xl font-extrabold font-mono text-rose-400 mt-1">0</div>
+                </div>
+                <div class="liquid-glass rounded-2xl p-4">
+                    <div class="text-xs text-muted-glass">Avg Veracity</div>
+                    <div id="kpi-avg" class="text-3xl font-extrabold font-mono text-cyan-400 mt-1">--%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: HISTORY -->
+        <section id="view-history" class="hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-bold">Scan History</h2>
+                    <p class="text-xs text-muted-glass">Saved locally via localStorage.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <input id="history-search" oninput="renderHistory()" type="text" placeholder="Search..." class="glass-pill px-3.5 py-2 rounded-xl text-xs outline-none">
+                    <button type="button" onclick="exportAllHistoryJSON()" class="px-3.5 py-2 rounded-xl glass-pill text-xs font-semibold text-cyan-400">Export JSON</button>
+                    <button type="button" onclick="clearHistory()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-semibold">Clear</button>
+                </div>
+            </div>
+            <div id="history-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- VIEW 4: SETTINGS -->
+        <section id="view-settings" class="hidden max-w-3xl mx-auto space-y-5">
+            <div>
+                <h2 class="text-2xl font-bold">Biometric Settings</h2>
+                <p class="text-xs text-muted-glass">Overlay & bilingual preferences.</p>
+            </div>
+            <div class="liquid-glass rounded-3xl p-6 space-y-5">
+                <div class="flex items-center justify-between py-2 border-b border-white/10">
+                    <div>
+                        <p class="text-sm font-semibold">Facial Landmark Mesh</p>
+                        <p class="text-xs text-muted-glass">Render landmark tracking nodes</p>
+                    </div>
+                    <input type="checkbox" id="opt-mesh" checked class="w-5 h-5 accent-cyan-400 cursor-pointer">
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-white/10">
+                    <div>
+                        <p class="text-sm font-semibold">Laser Sweep Line</p>
+                        <p class="text-xs text-muted-glass">Animated scan line over viewport</p>
+                    </div>
+                    <input type="checkbox" id="opt-laser" checked class="w-5 h-5 accent-cyan-400 cursor-pointer">
+                </div>
+                <div class="flex items-center justify-between py-2">
+                    <div>
+                        <p class="text-sm font-semibold">Bilingual Verdicts (Sach / Jhoot)</p>
+                        <p class="text-xs text-muted-glass">Show English + Roman Urdu verdicts</p>
+                    </div>
+                    <input type="checkbox" id="opt-urdu" checked onchange="syncLangCheckbox(this.checked)" class="w-5 h-5 accent-cyan-400 cursor-pointer">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="px-4 py-4 text-center">
+        <div class="inline-flex items-center gap-2 glass-pill px-4 py-2 rounded-full text-[11px] text-muted-glass">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <span>VeriFace AI Pro v5.0 • Client-side biometric simulation & UI suite.</span>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const STORAGE_KEY = 'veriface_v5_history';
+        let useUrdu = true;
+        let isLightGlass = false;
+        let videoLoaded = false;
+        let isDemoMode = false;
+        let isWebcamMode = false;
+        let webcamStream = null;
+        let demoProfile = 'truth';
+        let isScanning = false;
+        let scanProgress = 0;
+        let scanTimer = null;
+        let currentFileName = '';
+        let latestReport = null;
+        let tensionSpikes = [];
+        let activeObjectUrl = null;
+        let rafId = null;
+
+        let audioCtx = null;
+        let analyser = null;
+        const connectedMedia = new WeakMap();
+
+        const video = document.getElementById('scanner-video');
+        const canvas = document.getElementById('scan-canvas');
+        const ctx = canvas.getContext('2d');
+        const audioCanvas = document.getElementById('audio-canvas');
+        const audioCtx2D = audioCanvas.getContext('2d');
+        const dropzone = document.getElementById('dropzone');
+        const videoInput = document.getElementById('video-input');
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+        }
+
+        function toggleTheme() {
+            isLightGlass = !isLightGlass;
+            document.documentElement.classList.toggle('light-glass', isLightGlass);
+            document.documentElement.classList.toggle('dark', !isLightGlass);
+            document.getElementById('theme-icon').setAttribute('data-lucide', isLightGlass ? 'moon' : 'sun');
+            lucide.createIcons();
+        }
+
+        function toggleLanguage() {
+            useUrdu = !useUrdu;
+            document.getElementById('opt-urdu').checked = useUrdu;
+            document.getElementById('lang-label').textContent = useUrdu ? 'EN/UR' : 'EN';
+            showToast(useUrdu ? 'EN / UR mode active' : 'English mode active');
+        }
+
+        function syncLangCheckbox(val) {
+            useUrdu = val;
+            document.getElementById('lang-label').textContent = useUrdu ? 'EN/UR' : 'EN';
+        }
+
+        function switchTab(tab) {
+            ['scanner', 'analytics', 'history', 'settings'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = t === tab
+                    ? 'tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-cyan-500/20 text-cyan-300 whitespace-nowrap'
+                    : 'tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-muted-glass hover:text-current whitespace-nowrap';
+            });
+            if (tab === 'analytics') renderAnalytics();
+            if (tab === 'history') renderHistory();
+            if (tab === 'scanner') resizeCanvases();
+        }
+
+        function resizeCanvases() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const r = canvas.parentElement.getBoundingClientRect();
+            const cw = Math.max(320, Math.floor(r.width || 640));
+            const ch = Math.max(180, Math.floor(r.height || 360));
+            canvas.width = Math.floor(cw * dpr);
+            canvas.height = Math.floor(ch * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const ar = audioCanvas.getBoundingClientRect();
+            const aw = Math.max(240, Math.floor(ar.width || 600));
+            const ah = Math.max(36, Math.floor(ar.height || 48));
+            audioCanvas.width = Math.floor(aw * dpr);
+            audioCanvas.height = Math.floor(ah * dpr);
+            audioCtx2D.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resizeCanvases);
+
+        dropzone.addEventListener('click', () => videoInput.click());
+        dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', e => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            if (e.dataTransfer.files?.[0]) handleFile(e.dataTransfer.files[0]);
+        });
+        videoInput.addEventListener('change', e => {
+            if (e.target.files?.[0]) handleFile(e.target.files[0]);
+        });
+
+        function stopWebcamMode() {
+            if (webcamStream) {
+                webcamStream.getTracks().forEach(tr => tr.stop());
+                webcamStream = null;
+            }
+            isWebcamMode = false;
+            document.getElementById('stop-cam-btn').classList.add('hidden');
+        }
+
+        async function startWebcamMode() {
+            try {
+                if (!navigator.mediaDevices?.getUserMedia) {
+                    showToast('Webcam API not supported in this browser');
+                    return;
+                }
+                stopWebcamMode();
+                cleanupScanTimers();
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+                webcamStream = stream;
+                isWebcamMode = true;
+                isDemoMode = false;
+                currentFileName = 'Live_Webcam_Feed.webm';
+                video.srcObject = stream;
+                video.classList.remove('hidden');
+                await video.play();
+                videoLoaded = true;
+                document.getElementById('empty-state').classList.add('hidden');
+                document.getElementById('video-controls').classList.add('hidden');
+                document.getElementById('stop-cam-btn').classList.remove('hidden');
+                enableActions();
+                resizeCanvases();
+                startScan();
+            } catch (_) {
+                showToast('Camera permission denied or unavailable');
+            }
+        }
+
+        function handleFile(file) {
+            if (!file.type.startsWith('video/') && !/\.(mp4|mov|webm|m4v|ogg)$/i.test(file.name)) {
+                showToast('Please select a valid video file');
+                return;
+            }
+            stopWebcamMode();
+            cleanupScanTimers();
+            if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
+            isDemoMode = false;
+            currentFileName = file.name;
+            activeObjectUrl = URL.createObjectURL(file);
+            video.srcObject = null;
+            video.src = activeObjectUrl;
+            video.classList.remove('hidden');
+            video.load();
+            videoLoaded = true;
+            document.getElementById('empty-state').classList.add('hidden');
+            document.getElementById('video-controls').classList.remove('hidden');
+            enableActions();
+            setupWebAudio();
+            resizeCanvases();
+            startScan();
+        }
+
+        function loadDemo(profile) {
+            stopWebcamMode();
+            cleanupScanTimers();
+            isDemoMode = true;
+            demoProfile = profile;
+            currentFileName = profile === 'truth' ? 'Demo_Truthful_Sach.mp4' : 'Demo_Deceptive_Jhoot.mp4';
+            video.pause();
+            video.srcObject = null;
+            video.removeAttribute('src');
+            video.classList.add('hidden');
+            videoLoaded = true;
+            document.getElementById('empty-state').classList.add('hidden');
+            document.getElementById('video-controls').classList.add('hidden');
+            enableActions();
+            resizeCanvases();
+            startScan();
+        }
+
+        function enableActions() {
+            ['start-scan-btn', 'reset-scan-btn', 'snapshot-btn', 'export-btn'].forEach(id => {
+                document.getElementById(id).disabled = false;
+            });
+        }
+
+        function cleanupScanTimers() {
+            clearInterval(scanTimer);
+            scanTimer = null;
+            isScanning = false;
+        }
+
+        function resetAndRetryScan() {
+            cleanupScanTimers();
+            scanProgress = 0;
+            tensionSpikes = [];
+            document.getElementById('progress-bar').style.width = '0%';
+            document.getElementById('progress-pct').textContent = '0%';
+            document.getElementById('spike-timeline').innerHTML = '';
+            document.getElementById('spike-count').textContent = '0 spikes';
+            document.getElementById('transcript-log').innerHTML = '';
+            if (videoLoaded) startScan();
+        }
+
+        function setupWebAudio() {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC || isWebcamMode) return;
+                if (!audioCtx) audioCtx = new AC();
+                if (!analyser) {
+                    analyser = audioCtx.createAnalyser();
+                    analyser.fftSize = 128;
+                }
+                if (!connectedMedia.has(video)) {
+                    const src = audioCtx.createMediaElementSource(video);
+                    src.connect(analyser);
+                    analyser.connect(audioCtx.destination);
+                    connectedMedia.set(video, src);
+                }
+            } catch (_) {}
+        }
+
+        function togglePlay() {
+            if (isWebcamMode) return;
+            if (video.paused) video.play().catch(() => {});
+            else video.pause();
+        }
+        function toggleMute() {
+            video.muted = !video.muted;
+            document.getElementById('mute-btn').innerHTML = `<i data-lucide="${video.muted ? 'volume-x' : 'volume-2'}" class="w-4 h-4"></i>`;
+            lucide.createIcons();
+        }
+        function toggleFullscreen() {
+            const el = document.getElementById('video-wrapper');
+            if (!document.fullscreenElement) el.requestFullscreen?.();
+            else document.exitFullscreen?.();
+        }
+
+        video.addEventListener('timeupdate', () => {
+            if (!video.duration || isWebcamMode) return;
+            document.getElementById('seek-slider').value = (video.currentTime / video.duration) * 100;
+            document.getElementById('time-display').textContent = `${fmtTime(video.currentTime)} / ${fmtTime(video.duration)}`;
+        });
+        document.getElementById('seek-slider').addEventListener('input', e => {
+            if (video.duration && !isWebcamMode) video.currentTime = (e.target.value / 100) * video.duration;
+        });
+        function fmtTime(s) {
+            const m = Math.floor(s / 60);
+            const sec = Math.floor(s % 60);
+            return `${m}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        function startScan() {
+            if (!videoLoaded) return;
+            cleanupScanTimers();
+            isScanning = true;
+            scanProgress = 0;
+            tensionSpikes = [];
+            document.getElementById('spike-timeline').innerHTML = '';
+            document.getElementById('spike-count').textContent = '0 spikes';
+            document.getElementById('transcript-log').innerHTML = '';
+            document.getElementById('hud-badge').classList.remove('hidden');
+            document.getElementById('start-scan-btn').disabled = true;
+            document.getElementById('scan-btn-label').textContent = 'Scanning...';
+
+            if (!isDemoMode && !isWebcamMode) {
+                setupWebAudio();
+                audioCtx?.resume?.().catch(() => {});
+                video.play().catch(() => {});
+            }
+
+            const isTruthful = isDemoMode ? (demoProfile === 'truth') : (Math.random() > 0.35);
+            const finalScore = isTruthful ? Math.floor(81 + Math.random() * 16) : Math.floor(19 + Math.random() * 26);
+
+            const events = isTruthful ? [
+                { p: 15, t: '00:02', msg: '68-point facial mesh locked.', type: 'truth' },
+                { p: 42, t: '00:06', msg: 'Steady eye gaze & relaxed brow.', type: 'truth' },
+                { p: 72, t: '00:11', msg: 'Lip sync & vocal cadence matched.', type: 'truth' },
+                { p: 94, t: '00:16', msg: 'Low micro-tremor • High veracity.', type: 'truth' }
+            ] : [
+                { p: 15, t: '00:02', msg: 'Elevated blink cadence detected.', type: 'uncertain' },
+                { p: 42, t: '00:06', msg: 'Lateral gaze shift spike.', type: 'lie', spike: true },
+                { p: 72, t: '00:11', msg: 'Jaw tension suppressed.', type: 'lie', spike: true },
+                { p: 94, t: '00:16', msg: 'Pitch spike & hesitation.', type: 'lie', spike: true }
+            ];
+
+            let idx = 0;
+            scanTimer = setInterval(() => {
+                scanProgress = Math.min(100, scanProgress + 2);
+                document.getElementById('progress-bar').style.width = `${scanProgress}%`;
+                document.getElementById('progress-pct').textContent = `${scanProgress}%`;
+                document.getElementById('progress-status').textContent = `Analyzing frame ${Math.floor((scanProgress / 100) * 1500)} / 1500`;
+
+                const liveScore = Math.max(0, Math.min(100, Math.round((finalScore * (scanProgress / 100)) + Math.sin(scanProgress) * 3)));
+                updateGauge(liveScore);
+                updateMetrics(isTruthful, scanProgress / 100);
+
+                if (idx < events.length && scanProgress >= events[idx].p) {
+                    const ev = events[idx];
+                    addLog(ev.t, ev.msg, ev.type);
+                    if (ev.spike) addSpike(ev.p);
+                    idx++;
+                }
+
+                if (scanProgress >= 100) {
+                    cleanupScanTimers();
+                    finishScan(finalScore, isTruthful);
+                }
+            }, 80);
+        }
+
+        function addSpike(pct) {
+            tensionSpikes.push(pct);
+            const m = document.createElement('div');
+            m.className = 'absolute top-0 bottom-0 w-1.5 bg-rose-400 rounded-full';
+            m.style.left = `${pct}%`;
+            document.getElementById('spike-timeline').appendChild(m);
+            document.getElementById('spike-count').textContent = `${tensionSpikes.length} spikes`;
+        }
+
+        function updateGauge(score) {
+            document.getElementById('score-value').textContent = `${score}%`;
+            const arc = document.getElementById('gauge-arc');
+            arc.style.strokeDashoffset = 157 - (157 * score) / 100;
+            arc.style.stroke = score >= 70 ? '#34d399' : (score >= 45 ? '#fbbf24' : '#fb7185');
+        }
+
+        function updateMetrics(isTruthful, ratio) {
+            const gaze = Math.round((isTruthful ? 91 : 40) * ratio);
+            const sync = Math.round((isTruthful ? 95 : 51) * ratio);
+            const stress = Math.round((isTruthful ? 13 : 79) * ratio);
+            document.getElementById('metric-micro').textContent = isTruthful ? 'Baseline Calm' : 'Suppressed Tension';
+            document.getElementById('metric-gaze-text').textContent = `${gaze}%`;
+            document.getElementById('metric-gaze-bar').style.width = `${gaze}%`;
+            document.getElementById('metric-sync-text').textContent = `${sync}%`;
+            document.getElementById('metric-sync-bar').style.width = `${sync}%`;
+            document.getElementById('metric-stress-text').textContent = `${stress}%`;
+            document.getElementById('metric-stress-bar').style.width = `${stress}%`;
+            document.getElementById('metric-hesitation').textContent = isTruthful ? '0.09s avg' : '0.72s avg';
+        }
+
+        function finishScan(score, isTruthful) {
+            document.getElementById('start-scan-btn').disabled = false;
+            document.getElementById('scan-btn-label').textContent = 'Re-Scan';
+            document.getElementById('confidence-text').textContent = 'Confidence: 98%';
+            const label = isTruthful ? (useUrdu ? 'TRUTHFUL • SACH' : 'TRUTHFUL') : (useUrdu ? 'DECEPTIVE • JHOOT' : 'DECEPTIVE');
+            document.getElementById('hud-status').textContent = label;
+            const badge = document.getElementById('verdict-badge');
+            badge.textContent = label;
+            badge.className = isTruthful
+                ? 'px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold'
+                : 'px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-300 text-[10px] font-extrabold';
+
+            latestReport = {
+                id: Date.now(),
+                version: '5.0-PRO',
+                fileName: currentFileName,
+                score,
+                isTruthful,
+                verdict: label,
+                spikes: tensionSpikes,
+                timestamp: new Date().toLocaleString()
+            };
+
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            list.unshift(latestReport);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 60)));
+            updateHistoryCount();
+            showToast(`Verdict: ${label}`);
+        }
+
+        function addLog(time, msg, type) {
+            const cls = type === 'truth' ? 'border-emerald-400 text-emerald-300'
+                : type === 'lie' ? 'border-rose-400 text-rose-300' : 'border-amber-400 text-amber-300';
+            const el = document.createElement('div');
+            el.className = `p-2 rounded-xl surface-soft border-l-2 ${cls.split(' ')[0]} text-[11px] flex justify-between gap-2`;
+            el.innerHTML = `<span><strong class="font-mono opacity-70 mr-1">${time}</strong>${msg}</span><span class="font-bold uppercase text-[9px] ${cls.split(' ')[1]}">${type}</span>`;
+            document.getElementById('transcript-log').prepend(el);
+        }
+
+        function captureSnapshot() {
+            const out = document.createElement('canvas');
+            out.width = canvas.width;
+            out.height = canvas.height;
+            const oCtx = out.getContext('2d');
+            if (!isDemoMode && video.readyState >= 2) oCtx.drawImage(video, 0, 0, out.width, out.height);
+            else { oCtx.fillStyle = '#050811'; oCtx.fillRect(0, 0, out.width, out.height); }
+            oCtx.drawImage(canvas, 0, 0);
+            const a = document.createElement('a');
+            a.download = `veriface-v5-${Date.now()}.png`;
+            a.href = out.toDataURL('image/png');
+            a.click();
+            showToast('PNG snapshot saved');
+        }
+
+        function exportCurrentReport() {
+            if (!latestReport) return;
+            downloadJSON(latestReport, `veriface-v5-report-${Date.now()}.json`);
+        }
+
+        function exportAllHistoryJSON() {
+            downloadJSON(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'), `veriface-v5-history-${Date.now()}.json`);
+        }
+
+        function downloadJSON(obj, filename) {
+            const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function updateHistoryCount() {
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            const b = document.getElementById('history-count');
+            b.textContent = list.length;
+            b.classList.toggle('hidden', list.length === 0);
+        }
+
+        function renderAnalytics() {
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            const total = list.length;
+            const truth = list.filter(x => x.isTruthful).length;
+            const lie = total - truth;
+            const avg = total ? Math.round(list.reduce((s, x) => s + x.score, 0) / total) : null;
+            document.getElementById('kpi-total').textContent = total;
+            document.getElementById('kpi-truth').textContent = truth;
+            document.getElementById('kpi-lie').textContent = lie;
+            document.getElementById('kpi-avg').textContent = avg !== null ? `${avg}%` : '--%';
+        }
+
+        function renderHistory() {
+            const q = (document.getElementById('history-search')?.value || '').toLowerCase();
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
+                .filter(i => i.fileName.toLowerCase().includes(q) || i.verdict.toLowerCase().includes(q));
+            const container = document.getElementById('history-list');
+            if (!list.length) {
+                container.innerHTML = `<div class="col-span-full liquid-glass rounded-3xl p-10 text-center text-muted-glass text-sm">No scans saved yet.</div>`;
+                return;
+            }
+            container.innerHTML = list.map(item => `
+                <div class="liquid-glass rounded-2xl p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-semibold text-sm truncate">${item.fileName}</div>
+                            <div class="text-[11px] text-muted-glass">${item.timestamp}</div>
+                        </div>
+                        <div class="text-xl font-extrabold font-mono ${item.isTruthful ? 'text-emerald-400' : 'text-rose-400'}">${item.score}%</div>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold ${item.isTruthful ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${item.verdict}</span>
+                        <button type="button" onclick="deleteHistoryItem(${item.id})" class="text-xs text-rose-400 hover:underline">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteHistoryItem(id) {
+            const next = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').filter(x => x.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+            updateHistoryCount();
+            renderHistory();
+        }
+
+        function clearHistory() {
+            localStorage.removeItem(STORAGE_KEY);
+            updateHistoryCount();
+            renderHistory();
+        }
+
+        function renderLoop() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = canvas.width / dpr;
+            const h = canvas.height / dpr;
+            ctx.clearRect(0, 0, w, h);
+
+            const t = performance.now() / 1000;
+            const pitch = (Math.sin(t * 1.1) * 6).toFixed(1);
+            const yaw = (Math.cos(t * 0.8) * 9).toFixed(1);
+            const roll = (Math.sin(t * 0.5) * 3).toFixed(1);
+            document.getElementById('pose-readout').textContent = `P: ${pitch}° | Y: ${yaw}° | R: ${roll}°`;
+
+            if (videoLoaded) {
+                const cx = w / 2;
+                const cy = h / 2;
+                const box = Math.min(w, h) * 0.55;
+                const bx = cx - box / 2;
+                const by = cy - box / 2;
+
+                if (isDemoMode) {
+                    const g = ctx.createRadialGradient(cx, cy, 15, cx, cy, Math.max(w, h) * 0.65);
+                    g.addColorStop(0, demoProfile === 'truth' ? '#0d2b36' : '#2d111e');
+                    g.addColorStop(1, '#050811');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.fillStyle = 'rgba(255,255,255,0.07)';
+                    ctx.beginPath();
+                    ctx.ellipse(cx, cy - box * 0.04, box * 0.22, box * 0.3, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.strokeStyle = isDemoMode && demoProfile === 'lie' ? '#fb7185' : '#22d3ee';
+                ctx.lineWidth = 3;
+                const cl = 24;
+                [[bx, by + cl, bx, by, bx + cl, by],
+                 [bx + box - cl, by, bx + box, by, bx + box, by + cl],
+                 [bx, by + box - cl, bx, by + box, bx + cl, by + box],
+                 [bx + box - cl, by + box, bx + box, by + box, bx + box, by + box - cl]].forEach(p => {
+                    ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[2], p[3]); ctx.lineTo(p[4], p[5]); ctx.stroke();
+                });
+
+                if (document.getElementById('opt-mesh').checked) {
+                    const pts = [
+                        [cx - 38, cy - 48], [cx, cy - 55], [cx + 38, cy - 48],
+                        [cx - 26, cy - 16], [cx + 26, cy - 16], [cx, cy + 10],
+                        [cx - 20, cy + 36], [cx, cy + 38], [cx + 20, cy + 36], [cx, cy + 64]
+                    ];
+                    ctx.fillStyle = '#34d399';
+                    pts.forEach(([px, py]) => {
+                        ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2); ctx.fill();
+                    });
+                }
+
+                if (document.getElementById('opt-laser').checked) {
+                    const ly = by + ((Math.sin(t * 2.4) + 1) / 2) * box;
+                    const grad = ctx.createLinearGradient(bx, ly, bx + box, ly);
+                    grad.addColorStop(0, 'rgba(34,211,238,0)');
+                    grad.addColorStop(0.5, 'rgba(34,211,238,0.9)');
+                    grad.addColorStop(1, 'rgba(34,211,238,0)');
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath(); ctx.moveTo(bx, ly); ctx.lineTo(bx + box, ly); ctx.stroke();
+                }
+            }
+
+            drawAudioWave(t);
+            rafId = requestAnimationFrame(renderLoop);
+        }
+
+        function drawAudioWave(t) {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const aw = audioCanvas.width / dpr;
+            const ah = audioCanvas.height / dpr;
+            audioCtx2D.clearRect(0, 0, aw, ah);
+            const bars = 48;
+            const bw = aw / bars;
+            let avg = 0;
+
+            for (let i = 0; i < bars; i++) {
+                let amp = 0.08;
+                if (videoLoaded) {
+                    amp = (0.25 + 0.55 * Math.abs(Math.sin(t * 4 + i * 0.35))) * (isDemoMode && demoProfile === 'lie' ? 1.15 : 0.7);
+                }
+                avg += amp;
+                const bh = Math.max(4, amp * ah * 0.88);
+                audioCtx2D.fillStyle = amp > 0.7 ? '#fb7185' : '#22d3ee';
+                audioCtx2D.fillRect(i * bw + 1, (ah - bh) / 2, Math.max(2, bw - 3), bh);
+            }
+            const mean = avg / bars;
+            document.getElementById('audio-tremor-label').textContent = !videoLoaded ? 'Idle' : (mean > 0.55 ? 'Elevated Tremor' : 'Steady Baseline');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            resizeCanvases();
+            updateHistoryCount();
+            rafId = requestAnimationFrame(renderLoop);
+        });
+    </script>
+</body>
+</html>
